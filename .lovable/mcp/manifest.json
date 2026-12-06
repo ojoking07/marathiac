@@ -137,7 +137,7 @@
       {
         "name": "list_my_meanings",
         "title": "List my Marathi meanings",
-        "description": "List the signed-in student's own private Marathi meanings for the Level 1 words.",
+        "description": "List the signed-in student's own private Marathi meanings for the current Level 2 words.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -159,7 +159,7 @@
       {
         "name": "set_my_meaning",
         "title": "Save my Marathi meaning",
-        "description": "Save or update the signed-in student's own private Marathi meaning for a Level 1 word. An empty meaning removes it.",
+        "description": "Save or update the signed-in student's own private Marathi meaning for a Level 2 word. An empty meaning removes it.",
         "annotations": {
           "readOnlyHint": false,
           "destructiveHint": false,
@@ -171,7 +171,7 @@
             "word": {
               "type": "string",
               "minLength": 1,
-              "description": "The Level 1 English word."
+              "description": "The Level 2 English word."
             },
             "meaning": {
               "type": "string",
