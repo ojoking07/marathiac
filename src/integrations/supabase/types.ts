@@ -23,6 +23,7 @@ export type Database = {
           updated_at: string
           village: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           grade?: string
@@ -50,6 +51,7 @@ export type Database = {
           user_id: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -71,30 +73,31 @@ export type Database = {
       test_attempts: {
         Row: {
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           duration_sec: number
           id: string
-          integrity: Json
+          integrity: NonNullable<Json>
           max_score: number
           score: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           duration_sec?: number
           id?: string
-          integrity?: Json
+          integrity?: NonNullable<Json>
           max_score: number
           score: number
           user_id: string
         }
         Update: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           duration_sec?: number
           id?: string
-          integrity?: Json
+          integrity?: NonNullable<Json>
           max_score?: number
           score?: number
           user_id?: string
@@ -108,6 +111,7 @@ export type Database = {
           question_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: boolean
@@ -129,6 +133,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -153,6 +158,7 @@ export type Database = {
           word: string
           word_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -184,6 +190,7 @@ export type Database = {
           user_id: string
           word_id: number
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           best_stars?: number
