@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import { WORDS } from "./words";
+import { CURRENT_LEVEL, WORDS } from "./words";
 
 export interface WordProgressRow {
   word_id: number;
@@ -13,7 +13,8 @@ export interface WordProgressRow {
 export async function listProgress(): Promise<WordProgressRow[]> {
   const { data, error } = await supabase
     .from("word_progress")
-    .select("word_id, attempts, correct, best_stars, mastered, last_seen");
+    .select("word_id, attempts, correct, best_stars, mastered, last_seen")
+    .eq("word_level", CURRENT_LEVEL);
   if (error) throw error;
   return (data ?? []) as WordProgressRow[];
 }
@@ -32,6 +33,7 @@ export async function recordAttempt(wordId: number, stars: number, opts?: { spel
     .select("*")
     .eq("user_id", user.user.id)
     .eq("word_id", wordId)
+    .eq("word_level", CURRENT_LEVEL)
     .maybeSingle();
 
   const attempts = (existing?.attempts ?? 0) + 1;
@@ -42,13 +44,14 @@ export async function recordAttempt(wordId: number, stars: number, opts?: { spel
   const row = {
     user_id: user.user.id,
     word_id: wordId,
+    word_level: CURRENT_LEVEL,
     attempts, correct, best_stars: bestStars, mastered,
     last_seen: new Date().toISOString(),
   };
 
   const { error } = await supabase
     .from("word_progress")
-    .upsert(row, { onConflict: "user_id,word_id" });
+    .upsert(row, { onConflict: "user_id,word_id,word_level" });
   if (error) throw error;
 }
 

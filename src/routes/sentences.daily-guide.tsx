@@ -26,7 +26,7 @@ const FAQS = [
 const STEPS = [
   {
     n: 1,
-    title: "Start with the 30 Level 1 words",
+    title: "Start with the 30 Level 2 words",
     body:
       "Every daily sentence is built from a small set of words. Open the Word Bank, read each word out loud with its Marathi pronunciation, and learn five new words a day.",
     to: "/words" as const,

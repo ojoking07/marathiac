@@ -6,8 +6,8 @@ import { SpeakButton } from "@/components/SpeakButton";
 export const Route = createFileRoute("/words")({
   head: () => ({
     meta: [
-      { title: "Word Bank — 30 Level 1 Words | Alphabet Commanders" },
-      { name: "description", content: "Browse all 30 Level 1 words with Marathi pronunciation, meaning, grammar, and example sentences." },
+      { title: "Word Bank — 30 Level 2 Words | Alphabet Commanders" },
+      { name: "description", content: "Browse all 30 Level 2 words with Marathi pronunciation, meaning, grammar, and example sentences." },
       { property: "og:title", content: "Word Bank — 30 English Words with Marathi Pronunciation" },
       { property: "og:description", content: "30 English words with Marathi pronunciation, part of speech and example sentences for children in rural India." },
       { property: "og:type", content: "website" },
@@ -22,9 +22,9 @@ export const Route = createFileRoute("/words")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Word Bank — 30 Level 1 Words",
+          name: "Word Bank — 30 Level 2 Words",
           description:
-            "All 30 Level 1 English words of the Alphabet Commanders program with Marathi pronunciation, part of speech and example sentences.",
+            "All 30 Level 2 English words of the Alphabet Commanders program with Marathi pronunciation, part of speech and example sentences.",
           url: "https://marathiac.lovable.app/words",
           inLanguage: ["en", "mr"],
           isPartOf: { "@id": "https://marathiac.lovable.app/#website" },
@@ -63,7 +63,7 @@ function WordsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-4xl text-foreground sm:text-5xl">Word Bank</h1>
-          <p className="mt-1 text-muted-foreground">30 English words · Level 1 · Alphabet Commanders</p>
+          <p className="mt-1 text-muted-foreground">30 English words · Level 2 · Alphabet Commanders</p>
         </div>
         <input
           value={q}

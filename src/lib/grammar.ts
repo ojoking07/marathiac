@@ -66,7 +66,9 @@ const BASE_VERBS = new Set([
   "jump","swim","sing","dance","draw","paint","clean","cook","buy","sell",
   "wash","fix","try","wait","move","carry","bring","get","put","keep","hold",
   "feel","hear","speak","meet","show","turn","talk","study","learn","catch",
-  "throw","fly","drive","ride","climb","cry","laugh","smile","stay"
+  "throw","fly","drive","ride","climb","cry","laugh","smile","stay",
+  "decide","describe","determine","explore","arrange","appear","improve",
+  "communicate","encourage","consider","investigate","observe","create","belong"
 ]);
 // The -s / -es third-person singular forms of those verbs (rough plural).
 const THIRD_SINGULAR = new Set(
@@ -111,6 +113,27 @@ function isVerbToken(t: string): boolean {
   if (BASE_VERBS.has(low) || THIRD_SINGULAR.has(low)) return true;
   if (/(ing|ed)$/.test(low) && low.length > 4) return true;
   return false;
+}
+
+// Irregular past-tense forms and common participles: they do not end in -ed, so
+// isVerbToken cannot see them. Without this list, a correct past-tense sentence
+// like "She made a big effort." is wrongly told it has no verb.
+const IRREGULAR_PAST = new Set([
+  "made","said","saw","came","went","took","found","gave","felt","knew","thought",
+  "told","began","bought","brought","built","caught","chose","cut","drew","drove",
+  "ate","fell","flew","forgot","froze","grew","heard","held","hit","hurt","kept",
+  "left","let","lost","met","meant","paid","put","ran","rang","read","rode","rose",
+  "sang","sank","sat","sent","set","showed","sold","spoke","spent","stood","stole",
+  "swam","taught","threw","tore","understood","woke","wore","won","wrote","drank",
+  "hid","bit","lay","shed","spread","swept","slept","crept","wept","lent","rent",
+  "gone","seen","done","been","given","taken","written","spoken","broken","chosen",
+  "driven","eaten","fallen","flown","grown","known","shown","thrown","drawn","risen",
+  "stolen","torn","worn","frozen","hidden","forgiven","overthrown","beaten","eaten",
+]);
+
+/** True when a token can act as the main verb of a sentence. */
+function isVerbLike(t: string): boolean {
+  return isVerbToken(t) || IRREGULAR_PAST.has(t.toLowerCase());
 }
 
 function morphMatches(target: string, tok: string): boolean {
@@ -192,7 +215,7 @@ export function checkGrammar(sentenceRaw: string, targetWord: string): GrammarRe
   }
 
   // 8. Contains a verb
-  const hasVerb = toks.some(isVerbToken);
+  const hasVerb = toks.some(isVerbLike);
   if (!hasVerb) issues.push({ rule: "no-verb", message: "Your sentence needs an action word (a verb).", hint: "Try is, has, plays, helps, goes, sees…", severity: "error" });
   else passes.push("Has a verb");
 

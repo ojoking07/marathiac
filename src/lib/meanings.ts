@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { CURRENT_LEVEL } from "./words";
 
 export interface WordMeaning {
   id: string;
@@ -6,6 +7,7 @@ export interface WordMeaning {
   word_id: number;
   word: string;
   meaning: string;
+  word_level: number;
   updated_at: string;
 }
 
@@ -15,8 +17,9 @@ export async function listMyMeanings(): Promise<WordMeaning[]> {
   if (!auth.user) return [];
   const { data, error } = await supabase
     .from("word_meanings")
-    .select("id, user_id, word_id, word, meaning, updated_at")
+    .select("id, user_id, word_id, word, meaning, word_level, updated_at")
     .eq("user_id", auth.user.id)
+    .eq("word_level", CURRENT_LEVEL)
     .order("word_id");
   if (error) throw error;
   return (data ?? []) as WordMeaning[];
@@ -31,15 +34,16 @@ export async function saveMeaning(wordId: number, word: string, meaning: string)
       .from("word_meanings")
       .delete()
       .eq("user_id", auth.user.id)
-      .eq("word_id", wordId);
+      .eq("word_id", wordId)
+      .eq("word_level", CURRENT_LEVEL);
     if (error) throw error;
     return;
   }
   const { error } = await supabase
     .from("word_meanings")
     .upsert(
-      { user_id: auth.user.id, word_id: wordId, word, meaning: trimmed },
-      { onConflict: "user_id,word_id" },
+      { user_id: auth.user.id, word_id: wordId, word, meaning: trimmed, word_level: CURRENT_LEVEL },
+      { onConflict: "user_id,word_id,word_level" },
     );
   if (error) throw error;
 }
@@ -70,7 +74,8 @@ export async function listAllMeanings(): Promise<StudentMeanings[]> {
   const [{ data: rows, error }, { data: profiles }] = await Promise.all([
     supabase
       .from("word_meanings")
-      .select("id, user_id, word_id, word, meaning, updated_at")
+      .select("id, user_id, word_id, word, meaning, word_level, updated_at")
+      .order("word_level")
       .order("word_id"),
     supabase.from("profiles").select("id, name, grade, village"),
   ]);

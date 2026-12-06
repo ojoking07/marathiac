@@ -1,4 +1,5 @@
 import words from "@/data/words.json";
+import level1Words from "@/data/words-level1.json";
 
 export type Grammar = "Noun" | "Verb" | "Adjective" | "Adverb";
 
@@ -27,6 +28,22 @@ export const WORDS: WordEntry[] = (words as WordEntry[]).map(w => ({
   ...w,
   image: absoluteImage(w.image),
 }));
+
+/** The word list students are working on right now (Level 2). */
+export const CURRENT_LEVEL = 2;
+
+/**
+ * The archived Level 1 list. Saved Level 1 work is never deleted, and this
+ * lets the teacher review still compare a student's old meanings against the
+ * words they were written for.
+ */
+export const LEVEL1_WORDS: WordEntry[] = level1Words as WordEntry[];
+
+/** Official entry for a saved meaning, looking in the current list first. */
+export function officialWordFor(wordId: number, level: number): WordEntry | undefined {
+  const list = level === CURRENT_LEVEL ? WORDS : LEVEL1_WORDS;
+  return list.find(w => w.id === wordId);
+}
 
 export const GRAMMAR_STYLES: Record<Grammar, { chip: string; ring: string; label: string; emoji: string }> = {
   Noun:      { chip: "bg-ocean text-ocean-foreground",       ring: "ring-ocean/30",   label: "Noun",      emoji: "🧱" },

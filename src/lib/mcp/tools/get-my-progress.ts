@@ -1,5 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { supabaseForUser } from "../supabase";
+import { CURRENT_LEVEL } from "@/lib/words";
 
 export default defineTool({
   name: "get_my_progress",
@@ -14,7 +15,7 @@ export default defineTool({
     }
     const supabase = supabaseForUser(ctx);
     const [progress, attempts] = await Promise.all([
-      supabase.from("word_progress").select("*").order("word_id"),
+      supabase.from("word_progress").select("*").eq("word_level", CURRENT_LEVEL).order("word_id"),
       supabase.from("test_attempts").select("*").order("created_at", { ascending: false }).limit(10),
     ]);
     if (progress.error) return { content: [{ type: "text", text: progress.error.message }], isError: true };

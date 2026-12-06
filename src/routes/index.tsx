@@ -5,7 +5,7 @@ const HOME_URL = "https://marathiac.lovable.app/";
 const OG_IMAGE = "https://marathiac.lovable.app/og-image.jpg";
 const HOME_TITLE = "Alphabet Commanders — English Sentences in Marathi";
 const HOME_DESCRIPTION =
-  "Free English sentence practice for Marathi-speaking kids: 30 Level 1 words with Marathi pronunciation, instant grammar feedback and a scored test.";
+  "Free English sentence practice for Marathi-speaking kids: 30 Level 2 words with Marathi pronunciation, instant grammar feedback and a scored test.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,7 +43,7 @@ function Home() {
           <div className="grid gap-10 md:grid-cols-2 md:items-center">
             <div className="animate-pop-in">
               <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary shadow-soft">
-                🌊 US Kids 4 Water · Level 1
+                🌊 US Kids 4 Water · Level 2
               </span>
               <h1 className="mt-4 text-4xl leading-tight text-foreground sm:text-6xl">
                 Learn English,{" "}
@@ -84,7 +84,7 @@ function Home() {
                   <div className="text-6xl">🌊</div>
                   <div className="mt-3 font-display text-3xl font-extrabold">Alphabet</div>
                   <div className="font-display text-3xl font-extrabold">Commanders</div>
-                  <div className="mt-2 text-sm opacity-90">Level 1 · 30 words</div>
+                  <div className="mt-2 text-sm opacity-90">Level 2 · 30 words</div>
                 </div>
               </div>
               <div className="absolute left-4 top-6 w-44 rotate-[-8deg] rounded-2xl bg-card p-4 shadow-pop">

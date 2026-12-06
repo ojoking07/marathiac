@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { WORDS } from "@/lib/words";
+import { WORDS, CURRENT_LEVEL, officialWordFor } from "@/lib/words";
 import { isAdmin, listAllMeanings } from "@/lib/meanings";
 
 export const Route = createFileRoute("/_authenticated/admin/meanings")({
@@ -78,8 +78,15 @@ function AdminMeanings() {
               <span className="text-sm text-muted-foreground">
                 {[s.grade && `Grade ${s.grade}`, s.village].filter(Boolean).join(" · ")}
               </span>
-              <span className="ml-auto rounded-full bg-secondary px-3 py-1 text-xs font-bold">
-                {s.meanings.length}/{WORDS.length} words
+              <span className="ml-auto flex items-center gap-2">
+                <span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold">
+                  {s.meanings.filter(m => (m.word_level ?? CURRENT_LEVEL) === CURRENT_LEVEL).length}/{WORDS.length} Level 2 words
+                </span>
+                {s.meanings.some(m => (m.word_level ?? CURRENT_LEVEL) !== CURRENT_LEVEL) && (
+                  <span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold">
+                    {s.meanings.filter(m => (m.word_level ?? CURRENT_LEVEL) !== CURRENT_LEVEL).length} Level 1
+                  </span>
+                )}
               </span>
             </header>
 
@@ -95,11 +102,18 @@ function AdminMeanings() {
                 </thead>
                 <tbody>
                   {s.meanings.map(m => {
-                    const official = WORDS.find(w => w.id === m.word_id);
+                    const official = officialWordFor(m.word_id, m.word_level ?? CURRENT_LEVEL);
                     return (
                       <tr key={m.id} className="border-t border-border/60 align-top">
                         <td className="py-2 pr-3">
-                          <div className="font-display text-base font-extrabold">{m.word}</div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <div className="font-display text-base font-extrabold">{m.word}</div>
+                            {(m.word_level ?? CURRENT_LEVEL) !== CURRENT_LEVEL && (
+                              <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                                Level 1
+                              </span>
+                            )}
+                          </div>
                           <div className="text-xs text-muted-foreground">{official?.pronunciation}</div>
                         </td>
                         <td className="py-2 pr-3 text-foreground/75">{official?.meaning ?? "—"}</td>

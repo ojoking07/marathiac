@@ -1,11 +1,12 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { supabaseForUser } from "../supabase";
+import { CURRENT_LEVEL } from "@/lib/words";
 
 export default defineTool({
   name: "list_my_meanings",
   title: "List my Marathi meanings",
-  description: "List the signed-in student's own private Marathi meanings for the Level 1 words.",
+  description: "List the signed-in student's own private Marathi meanings for the current Level 2 words.",
   inputSchema: {
     word: z.string().trim().optional().describe("Optionally return only this English word's meaning."),
   },
@@ -17,7 +18,8 @@ export default defineTool({
     const supabase = supabaseForUser(ctx);
     let query = supabase
       .from("word_meanings")
-      .select("word_id, word, meaning, updated_at")
+      .select("word_id, word, meaning, word_level, updated_at")
+      .eq("word_level", CURRENT_LEVEL)
       .order("word_id");
     if (word) query = query.ilike("word", word);
     const { data, error } = await query;

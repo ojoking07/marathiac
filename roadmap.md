@@ -1,3 +1,6 @@
 - [x] Repair automatic submission's stale answers and retain answers for retry after a failed save.
 - [x] Verify signed-in submissions, stored ownership, teacher response review, and saved-score readback; reject guests and invalid sessions.
 - [x] Run regression checks, apply required package security update, and confirm build OK.
+- [ ] Replace the Level 1 word list with the Level 2 list (30 new words: pronunciation, Marathi meaning, easy English meaning, part of speech, example sentence).
+- [ ] Generate 30 new kid-friendly pictures for the Level 2 words and wire them into the Word Bank, Practice and home pages.
+- [ ] Check that saved student meanings and progress from Level 1 are handled sensibly now that word numbers point at new words.

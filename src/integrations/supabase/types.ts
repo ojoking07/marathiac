@@ -157,6 +157,7 @@ export type Database = {
           user_id: string
           word: string
           word_id: number
+          word_level: number
         }
         ComputedFields: never
         Insert: {
@@ -167,6 +168,7 @@ export type Database = {
           user_id: string
           word: string
           word_id: number
+          word_level?: number
         }
         Update: {
           created_at?: string
@@ -176,6 +178,7 @@ export type Database = {
           user_id?: string
           word?: string
           word_id?: number
+          word_level?: number
         }
         Relationships: []
       }
@@ -189,6 +192,7 @@ export type Database = {
           mastered: boolean
           user_id: string
           word_id: number
+          word_level: number
         }
         ComputedFields: never
         Insert: {
@@ -200,6 +204,7 @@ export type Database = {
           mastered?: boolean
           user_id: string
           word_id: number
+          word_level?: number
         }
         Update: {
           attempts?: number
@@ -210,6 +215,7 @@ export type Database = {
           mastered?: boolean
           user_id?: string
           word_id?: number
+          word_level?: number
         }
         Relationships: []
       }
