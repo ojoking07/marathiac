@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { CURRENT_LEVEL, WORDS } from "./words";
 
 export interface AttemptDetail {
   word: string;
@@ -35,6 +36,11 @@ function normalize(row: Record<string, unknown>): TestAttempt {
   };
 }
 
+/** Historical attempts retain their original word names, independent of reused IDs. */
+export function testWordLevel(attempt: Pick<TestAttempt, "details">): number {
+  return attempt.details.some(d => WORDS.some(w => w.word === d.word)) ? CURRENT_LEVEL : 1;
+}
+
 /** The signed-in student's own attempts, newest first. */
 export async function listMyAttempts(): Promise<TestAttempt[]> {
   const { data: auth } = await supabase.auth.getUser();
@@ -45,7 +51,8 @@ export async function listMyAttempts(): Promise<TestAttempt[]> {
     .eq("user_id", auth.user.id)
     .order("created_at", { ascending: false });
   if (error) throw error;
-  return (data ?? []).map(r => normalize(r as unknown as Record<string, unknown>));
+  return (data ?? []).map(r => normalize(r as unknown as Record<string, unknown>))
+    .filter(attempt => testWordLevel(attempt) === CURRENT_LEVEL);
 }
 
 export interface StudentAttempts {

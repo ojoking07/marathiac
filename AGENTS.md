@@ -12,3 +12,5 @@
 - Test timers and lockdown listeners must call the latest submission callback through a ref; long-lived listeners otherwise submit the initial empty answers.
 - Keep failed test answers in the finished-test screen with an explicit retry, and read back attempts after a failed response before retrying a possible committed write.
 - Derive test ownership from a server-validated Auth user; scoring remains server-only and student writes to scored attempts remain denied.
+- Scope meaning and progress reads/writes by CURRENT_LEVEL and include word_level in upsert keys; word IDs repeat between lists, so old work must not overwrite new work.
+- Keep an exact archived vocabulary list for teacher comparisons and derive historical test levels from their stored word names; old attempts must not block a new level's test.

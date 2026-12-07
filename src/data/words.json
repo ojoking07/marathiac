@@ -6,7 +6,8 @@
     "marathi": "फायदा",
     "meaning": "Something that helps you.",
     "grammar": "Noun",
-    "example": "Reading every day is a big benefit for students."
+    "example": "Reading every day is a big benefit for students.",
+    "image": "/__l5e/assets-v1/e39753ba-ac29-4467-939b-eb17e0ee6b7a/benefit.jpg"
   },
   {
     "id": 2,
@@ -15,7 +16,8 @@
     "marathi": "प्रयत्न",
     "meaning": "Hard work done to achieve something.",
     "grammar": "Noun",
-    "example": "She made a big effort to finish her homework."
+    "example": "She made a big effort to finish her homework.",
+    "image": "/__l5e/assets-v1/a0dfcff2-ad2a-4145-9a60-8171d42685a3/effort.jpg"
   },
   {
     "id": 3,
@@ -24,16 +26,18 @@
     "marathi": "सवय",
     "meaning": "Something you do regularly.",
     "grammar": "Noun",
-    "example": "Brushing your teeth is a good habit."
+    "example": "Brushing your teeth is a good habit.",
+    "image": "/__l5e/assets-v1/d4b39807-87a3-41c5-b677-d86b0eaceb68/habit.jpg"
   },
   {
     "id": 4,
     "word": "Attempt",
     "pronunciation": "/अˈटेम्प्ट/",
-    "marathi": "प्रयत्न करणे",
+    "marathi": "प्रयत्न",
     "meaning": "An effort to do something.",
     "grammar": "Noun",
-    "example": "His first attempt to ride a bicycle was wobbly."
+    "example": "His first attempt to ride a bicycle was wobbly.",
+    "image": "/__l5e/assets-v1/5bba1903-c3d0-4b60-abc0-fb5430a6265e/attempt.jpg"
   },
   {
     "id": 5,
@@ -42,7 +46,8 @@
     "marathi": "प्रसिद्ध",
     "meaning": "Known by many people.",
     "grammar": "Adjective",
-    "example": "The old fort is famous for its paintings."
+    "example": "The old fort is famous for its paintings.",
+    "image": "/__l5e/assets-v1/85fc7b86-609a-4d08-bf2d-feaf7c0a0ffc/famous.jpg"
   },
   {
     "id": 6,
@@ -51,7 +56,8 @@
     "marathi": "संवाद साधणे",
     "meaning": "To share information with others.",
     "grammar": "Verb",
-    "example": "We communicate with our friends by talking and writing."
+    "example": "We communicate with our friends by talking and writing.",
+    "image": "/__l5e/assets-v1/5c8e028f-8435-452b-af3b-2bc26334f5fe/communicate.jpg"
   },
   {
     "id": 7,
@@ -60,7 +66,8 @@
     "marathi": "आव्हान",
     "meaning": "Something difficult that tests you.",
     "grammar": "Noun",
-    "example": "Climbing the hill was a fun challenge."
+    "example": "Climbing the hill was a fun challenge.",
+    "image": "/__l5e/assets-v1/6dc3b0f7-5400-4c36-aec2-d535b6273fe2/challenge.jpg"
   },
   {
     "id": 8,
@@ -69,16 +76,18 @@
     "marathi": "आत्मविश्वासी",
     "meaning": "Sure of yourself.",
     "grammar": "Adjective",
-    "example": "She felt confident before the test."
+    "example": "She felt confident before the test.",
+    "image": "/__l5e/assets-v1/dbb60767-a51a-4706-a6b1-96c7fe55d2a5/confident.jpg"
   },
   {
     "id": 9,
     "word": "Improve",
-    "pronunciation": "/इˈप्रूव्ह/",
+    "pronunciation": "/इमˈप्रूव्ह/",
     "marathi": "सुधारणे",
     "meaning": "To make something better.",
     "grammar": "Verb",
-    "example": "Daily practice will improve your English."
+    "example": "Daily practice will improve your English.",
+    "image": "/__l5e/assets-v1/1fa84663-f7fc-43e0-bb71-9a041b419994/improve.jpg"
   },
   {
     "id": 10,
@@ -87,7 +96,8 @@
     "marathi": "संधी",
     "meaning": "A good chance to do something.",
     "grammar": "Noun",
-    "example": "The fair gave us an opportunity to show our project."
+    "example": "The fair gave us an opportunity to show our project.",
+    "image": "/__l5e/assets-v1/ae0113e0-4fc1-4618-a72d-470a9916bab4/opportunity.jpg"
   },
   {
     "id": 11,
@@ -96,7 +106,8 @@
     "marathi": "दिसणे",
     "meaning": "To become visible.",
     "grammar": "Verb",
-    "example": "Stars appear in the sky at night."
+    "example": "Stars appear in the sky at night.",
+    "image": "/__l5e/assets-v1/e31ebc32-831f-4307-bc87-7a6f3fa6f481/appear.jpg"
   },
   {
     "id": 12,
@@ -105,7 +116,8 @@
     "marathi": "व्यवस्थित लावणे",
     "meaning": "To put things in order.",
     "grammar": "Verb",
-    "example": "Let us arrange the books on the shelf."
+    "example": "Let us arrange the books on the shelf.",
+    "image": "/__l5e/assets-v1/59b3a0f2-d921-4067-824d-f50879830b0e/arrange.jpg"
   },
   {
     "id": 13,
@@ -114,7 +126,8 @@
     "marathi": "भयभीत",
     "meaning": "Feeling afraid.",
     "grammar": "Adjective",
-    "example": "The child was fearful of the dark."
+    "example": "The child was fearful of the dark.",
+    "image": "/__l5e/assets-v1/6bce2161-2457-4b93-a24e-429b383f431d/fearful.jpg"
   },
   {
     "id": 14,
@@ -123,7 +136,8 @@
     "marathi": "प्रोत्साहन देणे",
     "meaning": "To give someone confidence.",
     "grammar": "Verb",
-    "example": "Good teachers encourage their students to try again."
+    "example": "Good teachers encourage their students to try again.",
+    "image": "/__l5e/assets-v1/43b7ed84-cfd3-4131-a338-4acc156575e5/encourage.jpg"
   },
   {
     "id": 15,
@@ -132,16 +146,18 @@
     "marathi": "स्वतंत्र",
     "meaning": "Able to do things without help.",
     "grammar": "Adjective",
-    "example": "She is independent and does her homework alone."
+    "example": "She is independent and does her homework alone.",
+    "image": "/__l5e/assets-v1/3fc99742-4fc2-48e7-b3bf-f8b4d9fd705a/independent.jpg"
   },
   {
     "id": 16,
     "word": "Belong",
     "pronunciation": "/बिˈलॉन्ग/",
     "marathi": "मालकीचे असणे",
-    "meaning": "To be owned by someone; to feel part of a group.",
+    "meaning": "To be owned by someone.",
     "grammar": "Verb",
-    "example": "These books belong to the school library."
+    "example": "These books belong to the school library.",
+    "image": "/__l5e/assets-v1/0c55c2d9-ece1-4f7f-80b8-b26873f70383/belong.jpg"
   },
   {
     "id": 17,
@@ -150,7 +166,8 @@
     "marathi": "उदार",
     "meaning": "Willing to give and share.",
     "grammar": "Adjective",
-    "example": "The generous farmer gave us mangoes."
+    "example": "The generous farmer gave us mangoes.",
+    "image": "/__l5e/assets-v1/56d64381-0f9b-44c7-b50a-7ef2927030d5/generous.jpg"
   },
   {
     "id": 18,
@@ -159,7 +176,8 @@
     "marathi": "उत्सुक",
     "meaning": "Very excited to do something.",
     "grammar": "Adjective",
-    "example": "The children were eager to start the game."
+    "example": "The children were eager to start the game.",
+    "image": "/__l5e/assets-v1/868473ba-20ad-4ebe-9e39-8cf178694a02/eager.jpg"
   },
   {
     "id": 19,
@@ -168,7 +186,8 @@
     "marathi": "शोध घेणे",
     "meaning": "To travel around and learn about a place.",
     "grammar": "Verb",
-    "example": "We explored the forest behind the village."
+    "example": "We explored the forest behind the village.",
+    "image": "/__l5e/assets-v1/5f2cab29-d498-44ae-a716-6c8451e63d7c/explore.jpg"
   },
   {
     "id": 20,
@@ -177,7 +196,8 @@
     "marathi": "प्राचीन",
     "meaning": "Very old.",
     "grammar": "Adjective",
-    "example": "The ancient temple is a hundred years old."
+    "example": "The ancient temple is a hundred years old.",
+    "image": "/__l5e/assets-v1/c29ebb6b-5106-4661-97a8-89066ead202c/ancient.jpg"
   },
   {
     "id": 21,
@@ -186,7 +206,8 @@
     "marathi": "पुरावा",
     "meaning": "Facts that show something is true.",
     "grammar": "Noun",
-    "example": "The footprints were evidence that a deer had passed."
+    "example": "The footprints were evidence that a deer had passed.",
+    "image": "/__l5e/assets-v1/23bb2990-e984-4064-b7e4-4e520ca5e69a/evidence.jpg"
   },
   {
     "id": 22,
@@ -195,7 +216,8 @@
     "marathi": "ठरवणे",
     "meaning": "To choose after thinking.",
     "grammar": "Verb",
-    "example": "We must decide which game to play."
+    "example": "We must decide which game to play.",
+    "image": "/__l5e/assets-v1/6f16af2e-fe9d-4afa-bfa2-8f7f4e296d09/decide.jpg"
   },
   {
     "id": 23,
@@ -204,7 +226,8 @@
     "marathi": "विचार करणे",
     "meaning": "To think about something carefully.",
     "grammar": "Verb",
-    "example": "Please consider all the answers before you choose."
+    "example": "Please consider all the answers before you choose.",
+    "image": "/__l5e/assets-v1/e15c8a50-f817-4002-ad5b-d2706c6a9327/consider.jpg"
   },
   {
     "id": 24,
@@ -213,7 +236,8 @@
     "marathi": "चौकशी करणे",
     "meaning": "To try to find the facts.",
     "grammar": "Verb",
-    "example": "The students investigated why the well water turned muddy."
+    "example": "The students investigated why the well water turned muddy.",
+    "image": "/__l5e/assets-v1/df440fd8-7332-45c5-9439-93755f9b6a6d/investigate.jpg"
   },
   {
     "id": 25,
@@ -222,7 +246,8 @@
     "marathi": "निरीक्षण करणे",
     "meaning": "To watch carefully.",
     "grammar": "Verb",
-    "example": "We observe the moon with a telescope."
+    "example": "We observe the moon with a telescope.",
+    "image": "/__l5e/assets-v1/17ea7867-b58c-432f-802f-e870b2e9eaa2/observe.jpg"
   },
   {
     "id": 26,
@@ -231,7 +256,8 @@
     "marathi": "निर्माण करणे",
     "meaning": "To make something new.",
     "grammar": "Verb",
-    "example": "The children created a poster about clean water."
+    "example": "The children created a poster about clean water.",
+    "image": "/__l5e/assets-v1/8551c9c0-af4a-4073-8153-1dd7bb8f809a/create.jpg"
   },
   {
     "id": 27,
@@ -240,7 +266,8 @@
     "marathi": "हुशार",
     "meaning": "Able to learn and understand quickly.",
     "grammar": "Adjective",
-    "example": "The intelligent student solved the puzzle first."
+    "example": "The intelligent student solved the puzzle first.",
+    "image": "/__l5e/assets-v1/368ae227-4bbb-4e45-a330-6b3f0a9ab2ac/intelligent.jpg"
   },
   {
     "id": 28,
@@ -249,7 +276,8 @@
     "marathi": "कल्पनाशक्ती",
     "meaning": "The ability to form ideas in your mind.",
     "grammar": "Noun",
-    "example": "A good story needs imagination."
+    "example": "A good story needs imagination.",
+    "image": "/__l5e/assets-v1/9b678c9b-e2fe-4ec0-8b5e-917ecac58127/imagination.jpg"
   },
   {
     "id": 29,
@@ -258,7 +286,8 @@
     "marathi": "वर्णन करणे",
     "meaning": "To tell what something is like.",
     "grammar": "Verb",
-    "example": "Describe your favourite festival to the class."
+    "example": "Describe your favourite festival to the class.",
+    "image": "/__l5e/assets-v1/07adde99-c44a-4901-b289-57a59b4dd3e8/describe.jpg"
   },
   {
     "id": 30,
@@ -267,6 +296,7 @@
     "marathi": "निश्चित करणे",
     "meaning": "To find out or decide.",
     "grammar": "Verb",
-    "example": "We can determine the depth of the well with a rope."
+    "example": "We can determine the depth of the well with a rope.",
+    "image": "/__l5e/assets-v1/bb079a83-b2d9-4198-b440-7a348f0e91fa/determine.jpg"
   }
 ]

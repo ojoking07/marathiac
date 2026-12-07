@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { isAdmin } from "@/lib/meanings";
-import { listAllAttempts, formatWhen } from "@/lib/tests";
+import { listAllAttempts, formatWhen, testWordLevel } from "@/lib/tests";
 import { getTestQuestionCount, setTestQuestionCount, MIN_TEST_QUESTIONS, MAX_TEST_QUESTIONS, DEFAULT_TEST_QUESTIONS } from "@/lib/test-settings";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -155,7 +155,7 @@ function AdminTests() {
                   <li key={a.id} className="rounded-2xl bg-secondary/50 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="text-sm font-semibold">
-                        Submitted {formatWhen(a.created_at)}
+                        Level {testWordLevel(a)} · Submitted {formatWhen(a.created_at)}
                         {(a.integrity.violations?.length ?? 0) > 0 && (
                           <span className="ml-2 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-bold text-destructive">
                             {a.integrity.violations?.length} integrity warning(s)

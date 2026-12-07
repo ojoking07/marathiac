@@ -4,9 +4,9 @@ import { WORDS } from "@/lib/words";
 
 export default defineTool({
   name: "list_words",
-  title: "List Level 1 words",
+  title: "List Level 2 words",
   description:
-    "List the 30 Level 1 Alphabet Commanders words with Marathi pronunciation, part of speech, meaning and an example sentence.",
+    "List the 30 Level 2 Alphabet Commanders words with Marathi pronunciation, part of speech, meaning and an example sentence.",
   inputSchema: {
     grammar: z
       .enum(["Noun", "Verb", "Adjective", "Adverb"])
