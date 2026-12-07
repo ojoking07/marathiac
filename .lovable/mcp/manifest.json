@@ -117,7 +117,7 @@
             "word": {
               "type": "string",
               "minLength": 1,
-              "description": "The Level 1 word used in the sentence."
+              "description": "The Level 2 word used in the sentence."
             },
             "sentence": {
               "type": "string",
