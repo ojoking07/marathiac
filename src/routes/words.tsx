@@ -11,6 +11,7 @@ export const Route = createFileRoute("/words")({
       { property: "og:title", content: "Word Bank — 30 English Words with Marathi Pronunciation" },
       { property: "og:description", content: "30 English words with Marathi pronunciation, part of speech and example sentences for children in rural India." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://marathiac.lovable.app/words" },
       { property: "og:image", content: "https://marathiac.lovable.app/og-image.jpg" },
       { name: "twitter:image", content: "https://marathiac.lovable.app/og-image.jpg" },

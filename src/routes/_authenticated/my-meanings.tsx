@@ -13,6 +13,7 @@ export const Route = createFileRoute("/_authenticated/my-meanings")({
       { property: "og:title", content: "My Marathi Meanings — Alphabet Commanders" },
       { property: "og:description", content: "Every student writes their own Marathi meaning for each English word." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://marathiac.lovable.app/my-meanings" },
     ],
   }),

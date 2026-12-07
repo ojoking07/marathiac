@@ -22,6 +22,7 @@ export const Route = createFileRoute("/_authenticated/practice")({
       { property: "og:title", content: "Sentence Practice — Alphabet Commanders" },
       { property: "og:description", content: "Pick a word, write a sentence, and get instant grammar feedback and stars." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://marathiac.lovable.app/practice" },
     ],
   }),

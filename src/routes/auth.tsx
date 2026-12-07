@@ -18,6 +18,7 @@ export const Route = createFileRoute("/auth")({
       { property: "og:title", content: "Sign in to Alphabet Commanders" },
       { property: "og:description", content: "Create a free student account to practise English sentences and save your stars." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://marathiac.lovable.app/auth" },
     ],
     links: [{ rel: "canonical", href: "https://marathiac.lovable.app/auth" }],

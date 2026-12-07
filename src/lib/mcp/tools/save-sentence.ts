@@ -10,7 +10,7 @@ export default defineTool({
   description:
     "Score a sentence with the app's grammar checker and save it to the signed-in student's journal. Only perfect 5/5 sentences are saved.",
   inputSchema: {
-    word: z.string().trim().min(1).describe("The Level 1 word used in the sentence."),
+    word: z.string().trim().min(1).describe("The Level 2 word used in the sentence."),
     sentence: z.string().trim().min(1).describe("The student's English sentence."),
   },
   annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
@@ -20,7 +20,7 @@ export default defineTool({
     }
     const entry = findWord(word);
     if (!entry) {
-      return { content: [{ type: "text", text: `"${word}" is not a Level 1 word.` }], isError: true };
+      return { content: [{ type: "text", text: `"${word}" is not a Level 2 word.` }], isError: true };
     }
     const result = checkGrammar(sentence, entry.word);
     if (result.stars < 5) {

@@ -11,6 +11,7 @@ export const Route = createFileRoute("/_authenticated/my-sentences")({
       { property: "og:title", content: "My Sentences — Alphabet Commanders" },
       { property: "og:description", content: "Your personal journal of English sentences and the stars you earned for each one." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://marathiac.lovable.app/my-sentences" },
     ],
   }),
