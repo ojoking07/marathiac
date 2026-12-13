@@ -300,9 +300,9 @@ function TestPage() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10">
         <div className="rounded-3xl bg-card p-8 shadow-pop">
-          <h1 className="font-display text-4xl font-extrabold">📝 English Test</h1>
+          <h1 className="font-display text-4xl font-extrabold">📝 Level 2 English Test</h1>
           <p className="mt-2 text-muted-foreground">
-            {questionCount} Marathi words → write the English word AND a sentence using it. Each question is worth 2 points.
+            {questionCount} Level 2 words shown with Marathi-script pronunciation → write the English word AND a sentence using it. Each question is worth 2 points: 1 for exact spelling and 1 for 5/5 grammar stars.
           </p>
           <div className="mt-5 rounded-2xl bg-secondary/60 p-4">
             <div className="font-bold">Lockdown rules:</div>
@@ -400,9 +400,9 @@ function TestPage() {
 
       <div className="mx-auto max-w-2xl px-4 py-8">
         <h1 className="sr-only">English vocabulary and sentence test</h1>
-        <div className="mb-4 flex items-center justify-between text-sm text-muted-foreground">
+        <div className="mb-4 flex flex-col gap-2 text-sm text-muted-foreground">
           <span className="font-bold">Question {idx + 1} of {words.length}</span>
-          <div className="flex gap-1">
+          <div aria-hidden="true" className="flex flex-wrap gap-1">
             {words.map((_, i) => (
               <span key={i} className={`h-2 w-6 rounded-full ${i < idx ? "bg-primary" : i === idx ? "bg-accent" : "bg-border"}`} />
             ))}

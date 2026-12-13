@@ -14,3 +14,5 @@
 - Derive test ownership from a server-validated Auth user; scoring remains server-only and student writes to scored attempts remain denied.
 - Scope meaning and progress reads/writes by CURRENT_LEVEL and include word_level in upsert keys; word IDs repeat between lists, so old work must not overwrite new work.
 - Keep an exact archived vocabulary list for teacher comparisons and derive historical test levels from their stored word names; old attempts must not block a new level's test.
+- Resolve saved sentence vocabulary by original word name across current and archived lists, so reused IDs never relabel historical work.
+- Keep meaning drafts as per-word overrides of saved values, not effect-synchronised copies, so loading and saving one word cannot erase other drafts.

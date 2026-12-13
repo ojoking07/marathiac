@@ -132,7 +132,7 @@ function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 px-4 py-3 xl:flex-row xl:items-center xl:justify-between">
         <Link to="/" className="flex items-center gap-2">
           <span className="text-2xl">🌊</span>
           <div className="leading-tight">
@@ -140,7 +140,7 @@ function SiteHeader() {
             <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">US Kids 4 Water</div>
           </div>
         </Link>
-        <nav className="flex items-center gap-1 text-sm font-semibold sm:gap-2">
+        <nav aria-label="Main navigation" className="flex w-full flex-wrap items-center gap-1 text-sm font-semibold sm:gap-2 xl:w-auto">
           <NavLink to="/">Home</NavLink>
           <NavLink to="/words">Words</NavLink>
           <NavLink to="/sentences/daily-use">Daily Sentences</NavLink>

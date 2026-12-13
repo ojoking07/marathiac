@@ -56,3 +56,12 @@ export function findWord(idOrWord: string | number): WordEntry | undefined {
   const s = String(idOrWord).toLowerCase();
   return WORDS.find(w => String(w.id) === s || w.word.toLowerCase() === s);
 }
+
+/** Saved sentences retain their word names, so resolve archives by name, not reused IDs. */
+export function savedWordInfo(name: string): { word: WordEntry; level: number } | undefined {
+  const normalized = name.toLowerCase();
+  const current = WORDS.find(w => w.word.toLowerCase() === normalized);
+  if (current) return { word: current, level: CURRENT_LEVEL };
+  const archived = LEVEL1_WORDS.find(w => w.word.toLowerCase() === normalized);
+  return archived ? { word: archived, level: 1 } : undefined;
+}

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { deleteSentence, listSentences } from "@/lib/sentences";
-import { findWord, GRAMMAR_STYLES } from "@/lib/words";
+import { savedWordInfo, GRAMMAR_STYLES } from "@/lib/words";
 
 export const Route = createFileRoute("/_authenticated/my-sentences")({
   head: () => ({
@@ -45,17 +45,19 @@ function MySentences() {
         <div className="mt-12 rounded-3xl bg-card p-10 text-center shadow-soft">
           <div className="text-6xl">📓</div>
           <h2 className="mt-3 font-display text-2xl font-extrabold">Your journal is empty</h2>
-          <p className="mt-1 text-muted-foreground">Practice writing sentences and reach 3 stars to save them here.</p>
+          <p className="mt-1 text-muted-foreground">Practice Level 2 sentences and reach 5/5 stars to save them here. Your saved Level 1 sentences stay in your journal.</p>
         </div>
       ) : (
         <ul className="mt-8 grid gap-3">
           {items.map(item => {
-            const w = findWord(item.word);
+            const info = savedWordInfo(item.word);
+            const w = info?.word;
             const style = w ? GRAMMAR_STYLES[w.grammar] : null;
             return (
               <li key={item.id} className="rounded-3xl bg-card p-5 shadow-soft">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    {info && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-bold">Level {info.level}</span>}
                     {style && <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${style.chip}`}>{style.emoji} {style.label}</span>}
                     <span className="font-display text-xl font-extrabold">{item.word}</span>
                     {w && <span className="text-sm text-muted-foreground">· {w.pronunciation}</span>}

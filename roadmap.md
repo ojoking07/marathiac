@@ -1,6 +1,5 @@
-- [x] Repair automatic submission's stale answers and retain answers for retry after a failed save.
-- [x] Verify signed-in submissions, stored ownership, teacher response review, and saved-score readback; reject guests and invalid sessions.
-- [x] Run regression checks, apply required package security update, and confirm build OK.
-- [x] Replace the Level 1 word list with the Level 2 list (30 new words: pronunciation, Marathi meaning, easy English meaning, part of speech, example sentence).
-- [x] Generate 30 new kid-friendly pictures for the Level 2 words and wire them into the Word Bank, Practice and home pages.
-- [x] Check that saved student meanings and progress from Level 1 are handled sensibly now that word numbers point at new words.
+- [x] Check all 30 Level 2 words and pictures; repair phone navigation overflow.
+- [x] Clarify Level 2 practice and test instructions; retain Level 1 sentence labels and pronunciations.
+- [x] Verify practice saves, private meanings and draft retention, first-warning submission, manual 10/10 submission, timestamp readback, and retake blocking with a temporary account.
+- [x] Verify students cannot open teacher review and teachers can see Level 2 answers, scores, and Marathi meaning comparisons.
+- [x] Pass 12 vocabulary/scoring regressions and confirm the final build.

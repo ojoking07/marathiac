@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/admin/meanings")({
 
 function AdminMeanings() {
   const { data: admin, isLoading: checking } = useQuery({ queryKey: ["is-admin"], queryFn: isAdmin });
-  const { data: students = [], isLoading } = useQuery({
+  const { data: students = [], isLoading, error, refetch } = useQuery({
     queryKey: ["all-meanings"],
     queryFn: listAllMeanings,
     enabled: admin === true,
@@ -60,11 +60,13 @@ function AdminMeanings() {
           value={q}
           onChange={e => setQ(e.target.value)}
           placeholder="Search student or village…"
+          aria-label="Search student or village"
           className="w-full rounded-full border-2 border-border bg-card px-5 py-2.5 font-semibold shadow-soft outline-none focus:border-primary sm:w-72"
         />
       </div>
 
-      {!isLoading && students.length === 0 && (
+      {error && <div role="alert" className="mt-6 text-destructive">Could not load student meanings. <button onClick={() => { void refetch(); }} className="font-bold underline">Retry loading meanings</button></div>}
+      {!error && !isLoading && students.length === 0 && (
         <div className="mt-12 rounded-3xl bg-card p-10 text-center shadow-soft">
           <div className="text-6xl">📭</div>
           <p className="mt-3 text-muted-foreground">No students have written meanings yet.</p>
@@ -117,7 +119,7 @@ function AdminMeanings() {
                           </div>
                           <div className="text-xs text-muted-foreground">{official?.pronunciation}</div>
                         </td>
-                        <td className="py-2 pr-3 text-foreground/75">{official?.meaning ?? "—"}</td>
+                        <td className="py-2 pr-3 text-foreground/75"><div className="font-semibold">{official?.marathi ?? "—"}</div><div>{official?.meaning ?? "—"}</div></td>
                         <td className="py-2 pr-3 font-semibold">{m.meaning}</td>
                         <td className="py-2 text-xs text-muted-foreground">
                           {new Date(m.updated_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}

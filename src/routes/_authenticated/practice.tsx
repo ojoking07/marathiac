@@ -87,7 +87,7 @@ function PracticePage() {
               <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${s.chip}`}>
                 {s.emoji} {s.label}
               </span>
-              <span className="text-xs font-semibold text-muted-foreground">Word #{current.id} of {WORDS.length}</span>
+              <span className="text-xs font-semibold text-muted-foreground">Level 2 · Word #{current.id} of {WORDS.length}</span>
               {mastered.has(current.id) && <span className="rounded-full bg-leaf/20 px-2 py-0.5 text-xs font-bold">Mastered ✓</span>}
             </div>
             <button onClick={random} aria-label="Surprise me with a random word" className="rounded-full border-2 border-primary/20 bg-card px-4 py-1.5 text-sm font-bold shadow-soft hover:bg-secondary">
@@ -107,7 +107,7 @@ function PracticePage() {
               />
             )}
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-display text-6xl font-extrabold sm:text-7xl">{current.word}</h1>
+              <h1 className="min-w-0 break-words font-display text-4xl font-extrabold sm:text-7xl">{current.word}</h1>
               <SpeakButton text={current.word} />
             </div>
             <div className="mt-1 text-lg font-semibold text-muted-foreground">

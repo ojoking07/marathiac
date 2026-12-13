@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { WORDS, GRAMMAR_STYLES } from "@/lib/words";
@@ -26,10 +26,6 @@ function MyMeanings() {
   const [drafts, setDrafts] = useState<Record<number, string>>({});
   const [busy, setBusy] = useState<number | null>(null);
 
-  useEffect(() => {
-    setDrafts(Object.fromEntries(saved.map(m => [m.word_id, m.meaning])));
-  }, [saved]);
-
   const savedMap = new Map(saved.map(m => [m.word_id, m.meaning]));
   const done = saved.length;
 
@@ -38,6 +34,11 @@ function MyMeanings() {
     try {
       await saveMeaning(wordId, word, drafts[wordId] ?? "");
       await qc.invalidateQueries({ queryKey: ["my-meanings"] });
+      setDrafts(d => {
+        const next = { ...d };
+        delete next[wordId];
+        return next;
+      });
       toast.success(`Saved your meaning for “${word}”`);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Could not save");
@@ -49,6 +50,7 @@ function MyMeanings() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="text-4xl sm:text-5xl">My Marathi Meanings</h1>
+      <p className="mt-1 text-sm font-bold text-primary">Level 2 · {WORDS.length} words</p>
       <p className="mt-2 max-w-2xl text-muted-foreground">
         Write what each English word means <span className="font-semibold text-foreground">in your own Marathi words</span>.
         Only you can see what you write here — your teacher reviews them privately.
@@ -60,7 +62,7 @@ function MyMeanings() {
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {WORDS.map(w => {
           const s = GRAMMAR_STYLES[w.grammar];
-          const value = drafts[w.id] ?? "";
+          const value = drafts[w.id] ?? savedMap.get(w.id) ?? "";
           const dirty = value.trim() !== (savedMap.get(w.id) ?? "");
           return (
             <article key={w.id} className={`rounded-3xl bg-card p-5 shadow-soft ring-1 ${s.ring}`}>
@@ -78,6 +80,7 @@ function MyMeanings() {
               </label>
               <input
                 id={`m-${w.id}`}
+                disabled={isLoading}
                 value={value}
                 onChange={e => setDrafts(d => ({ ...d, [w.id]: e.target.value }))}
                 placeholder="इथे मराठी अर्थ लिहा…"
