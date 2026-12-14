@@ -1,5 +1,4 @@
-- [x] Check all 30 Level 2 words and pictures; repair phone navigation overflow.
-- [x] Clarify Level 2 practice and test instructions; retain Level 1 sentence labels and pronunciations.
-- [x] Verify practice saves, private meanings and draft retention, first-warning submission, manual 10/10 submission, timestamp readback, and retake blocking with a temporary account.
-- [x] Verify students cannot open teacher review and teachers can see Level 2 answers, scores, and Marathi meaning comparisons.
-- [x] Pass 12 vocabulary/scoring regressions and confirm the final build.
+- [x] Give retries a stable submission ID and show saved scores without waiting for optional progress updates.
+- [x] Verify manual submission, failed-request retry, lost-response recovery, timestamps, retake blocking and teacher review with a temporary account.
+- [x] Pass 15 vocabulary/scoring regressions and final build checks.
+- [ ] Confirm the reported error on the affected live website; waiting for the user’s website address.

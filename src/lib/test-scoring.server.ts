@@ -6,6 +6,29 @@ import type { z } from "zod";
 type Submission = z.infer<typeof testSubmissionSchema>;
 
 export async function scoreTestSubmission(userId: string, data: Submission) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  // A retry of a lost response must return the original write, not create another test.
+  const readSavedSubmission = async () => {
+    if (!data.submissionId) return null;
+    const { data: saved, error } = await supabaseAdmin.from("test_attempts")
+      .select("id, created_at, score, max_score, details")
+      .eq("id", data.submissionId).eq("user_id", userId).maybeSingle();
+    if (error) throw new Error("Could not check your saved test. Please retry submitting.");
+    if (!saved) return null;
+    const details = saved.details as unknown as Array<{
+      word: string; english: string; sentence: string; spelling_correct: boolean;
+      grammar_stars: number; issues: string[]; points: number;
+    }>;
+    const results: ScoredAnswer[] = details.flatMap(d => {
+      const word = WORDS.find(w => w.word === d.word);
+      return word ? [{ wordId: word.id, word: word.word, pronunciation: word.pronunciation,
+        english: d.english, sentence: d.sentence, spellingCorrect: d.spelling_correct,
+        grammarStars: d.grammar_stars, grammarIssues: d.issues, points: d.points }] : [];
+    });
+    return { score: saved.score, maxScore: saved.max_score, results, attemptId: saved.id, createdAt: saved.created_at };
+  };
+  const previous = await readSavedSubmission();
+  if (previous) return previous;
   const results: ScoredAnswer[] = [];
 
   for (const a of data.answers) {
@@ -35,8 +58,8 @@ export async function scoreTestSubmission(userId: string, data: Submission) {
   const score = results.reduce((s, r) => s + r.points, 0);
   const maxScore = results.length * 2;
 
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: saved, error } = await supabaseAdmin.from("test_attempts").insert({
+    ...(data.submissionId ? { id: data.submissionId } : {}),
     user_id: userId,
     score,
     max_score: maxScore,
@@ -54,6 +77,10 @@ export async function scoreTestSubmission(userId: string, data: Submission) {
     duration_sec: data.durationSec,
   }).select("id, created_at").single();
   if (error) {
+    if (error.code === "23505") {
+      const committed = await readSavedSubmission();
+      if (committed) return committed;
+    }
     console.error("test_attempts insert failed", error);
     throw new Error("Could not save your test attempt.");
   }

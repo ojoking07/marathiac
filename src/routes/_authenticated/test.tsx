@@ -1,10 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { listProgress, pickTestWords, recordAttempt } from "@/lib/progress";
 import { WORDS, type WordEntry } from "@/lib/words";
 import { submitTestAttempt, type ScoredAnswer } from "@/lib/test-scoring.functions";
+import { TEST_ENGLISH_LIMIT, TEST_SENTENCE_LIMIT } from "@/lib/test-scoring.schema";
 import { listMyAttempts, formatWhen } from "@/lib/tests";
 import { getTestQuestionCount, DEFAULT_TEST_QUESTIONS } from "@/lib/test-settings";
 import { NoAssistInput, NoAssistTextarea } from "@/components/NoAssistTextarea";
@@ -46,6 +47,7 @@ function TestPage() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const submitAttempt = useServerFn(submitTestAttempt);
+  const submission = useMutation({ mutationFn: submitAttempt });
   const { data: progress } = useQuery({ queryKey: ["progress"], queryFn: listProgress });
   const { data: attempts, isLoading: attemptsLoading } = useQuery({
     queryKey: ["my-attempts"],
@@ -69,6 +71,7 @@ function TestPage() {
   const submittedRef = useRef(false);
   const submitLatest = useRef<(warnings?: string[]) => void>(() => {});
   const violationsRef = useRef<string[]>([]);
+  const submissionId = useRef<string | undefined>(undefined);
   const [submittedAt, setSubmittedAt] = useState<string | null>(null);
 
   // Timer
@@ -134,6 +137,7 @@ function TestPage() {
   }, [stage]);
 
   const startTest = async () => {
+    submissionId.current = crypto.randomUUID();
     const chosen = pickTestWords(progress ?? [], questionCount);
     setWords(chosen);
     setAnswers(chosen.map(w => ({ wordId: w.id, english: "", sentence: "" })));
@@ -160,8 +164,9 @@ function TestPage() {
 
     try {
       // Scoring happens on the server — the browser only sends raw answers.
-      const res = await submitAttempt({
+      const res = await submission.mutateAsync({
         data: {
+          submissionId: submissionId.current,
           answers: words.map((w, i) => ({
             wordId: w.id,
             english: answers[i]?.english ?? "",
@@ -189,20 +194,24 @@ function TestPage() {
       });
       setScored(results);
       setSubmittedAt(res.createdAt);
+      setSubmitting(false);
 
-      for (const r of results) {
-        try {
-          await recordAttempt(r.word.id, r.grammarStars, { spellingCorrect: r.spellingCorrect });
-        } catch { /* progress tracking is best-effort */ }
-      }
-      qc.invalidateQueries({ queryKey: ["progress"] });
+      // The scored test is already saved. Never hold its results behind optional progress writes.
+      void (async () => {
+        for (const r of results) {
+          try {
+            await recordAttempt(r.word.id, r.grammarStars, { spellingCorrect: r.spellingCorrect });
+          } catch { /* progress tracking is best-effort */ }
+        }
+        void qc.invalidateQueries({ queryKey: ["progress"] });
+      })();
       qc.invalidateQueries({ queryKey: ["my-attempts"] });
       qc.invalidateQueries({ queryKey: ["all-attempts"] });
     } catch (e) {
       console.error(e);
       // A lost response may follow a successful write. Read back before offering a retry.
       const saved = await listMyAttempts().catch(() => []);
-      if (saved.length > 0) {
+      if (saved.some(a => a.id === submissionId.current)) {
         qc.setQueryData(["my-attempts"], saved);
         return;
       }
@@ -417,6 +426,7 @@ function TestPage() {
             <span className="text-sm font-bold">1. Write this in English</span>
             <NoAssistInput
               type="text"
+              maxLength={TEST_ENGLISH_LIMIT}
               value={cur.english}
               onChange={(e: ChangeEvent<HTMLInputElement>) => updateAnswer({ english: e.target.value })}
               placeholder="Type the English word…"
@@ -428,6 +438,7 @@ function TestPage() {
             <span className="text-sm font-bold">2. Write a sentence using it</span>
             <NoAssistTextarea
               value={cur.sentence}
+              maxLength={TEST_SENTENCE_LIMIT}
               onChange={(e: ChangeEvent<HTMLTextAreaElement>) => updateAnswer({ sentence: e.target.value })}
               rows={3}
               placeholder="Write your sentence here…"
